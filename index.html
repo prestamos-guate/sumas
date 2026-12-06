@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sumar dos números</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 60px auto;
+      padding: 24px;
+      text-align: center;
+      background: #f3f4f6;
+    }
+
+    main {
+      padding: 28px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px #00000018;
+    }
+
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    button {
+      color: white;
+      background: #2563eb;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #resultado {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sumar dos números</h1>
+    <input id="numero1" type="number" placeholder="Primer número">
+    <input id="numero2" type="number" placeholder="Segundo número">
+    <button onclick="sumar()">Sumar</button>
+    <p id="resultado">El resultado aparecerá aquí.</p>
+  </main>
+
+  <script>S
+   function sumar() {
+  const numero1 = Number(document.getElementById("numero1").value);
+  const numero2 = Number(document.getElementById("numero2").value);
+  document.getElementById("resultado").textContent =
+    `Resultado: ${numero1 + numero2}`;
+}
+
+document.getElementById("numero1").addEventListener("keydown", function(evento) {
+  if (evento.key === "Enter") {
+    evento.preventDefault();
+    document.getElementById("numero2").focus();
+  }
+});
+
+document.getElementById("numero2").addEventListener("keydown", function(evento) {
+  if (evento.key === "Enter") {
+    evento.preventDefault();
+    sumar();
+  }
+});
+  </script>
+</body>
+</html>
